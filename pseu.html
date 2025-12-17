@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pseudocode - Algorithms & Data Structures</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f7f8fa; margin:0; }
+header { text-align:center; background:#2c3e50; color:white; padding:15px; }
+nav { text-align:center; padding:10px; background:#ecf0f1; }
+.nav-btn {
+  display: inline-block;
+  margin: 5px;
+  padding: 10px 20px;
+  background-color: #2980b9;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+.nav-btn:hover { background-color: #1c5980; }
+
+section { margin:20px; }
+
+.pseudocode-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.pseudocode-card {
+  background: #2980b9;
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  padding: 15px 20px;
+  width: 45%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+h2 { text-align: center; margin-bottom: 20px; color: #2c3e50; font-size: 40px; }
+
+button { 
+  padding:8px 12px; 
+  margin:5px 0; 
+  background:#3498db; 
+  color:white; 
+  border:none; 
+  border-radius:4px; 
+  cursor:pointer; 
+}
+button:hover { background:#1c5980; }
+
+pre { 
+  background:#f0f0f0; 
+  padding:10px; 
+  border-left:4px solid #2c3e50; 
+  color:black; 
+  text-align:left; 
+  overflow-x:auto; 
+}
+
+.output { 
+  margin-top:8px; 
+  background:#dff0d8; 
+  padding:8px; 
+  border-radius:4px; 
+  white-space:pre-wrap; 
+  color:black; 
+  text-align:left; 
+}
+
+footer {
+  text-align: center;           
+  padding: 20px;                
+  background-color: #2c3e50;    
+  color: white;                 
+  font-size: 14px;              
+  border-top: 2px solid #2980b9; 
+  margin-top: 30px;             
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.1); 
+}
+
+footer a {
+  color: #3498db;               
+  text-decoration: none;        
+  margin: 0 5px;                
+}
+
+footer a:hover {
+  text-decoration: underline;   
+}
+
+/* Responsive: on small screens, cards take full width */
+@media (max-width: 800px) {
+  .pseudocode-card {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Algorithms & Data Structures</h1>
+</header>
+
+<nav>
+  <a href="real.html" class="nav-btn">Algorithms</a>
+  <a href="pseu.html" class="nav-btn">Pseudocode</a>
+  <a href="data.html" class="nav-btn">Data Structures</a>
+</nav>
+
+<section id="pseudocode">
+  <h2>10 Pseudocode</h2>
+
+  <div class="pseudocode-container">
+    <!-- 1. Display Array -->
+    <div class="pseudocode-card">
+      <pre>Display Array:
+START
+FOR each element in array
+  PRINT element
+END FOR
+END</pre>
+      <button onclick="runDisplayArray()">Run Pseudocode</button>
+      <div id="dispArrOut" class="output"></div>
+    </div>
+
+    <!-- 2. Find Maximum -->
+    <div class="pseudocode-card">
+      <pre>Find Maximum:
+START
+SET max = first element
+FOR each element
+  IF element > max
+    max = element
+PRINT max
+END</pre>
+      <button onclick="runFindMax()">Run Pseudocode</button>
+      <div id="findMaxOut" class="output"></div>
+    </div>
+
+    <!-- 3. Stack Push -->
+    <div class="pseudocode-card">
+      <pre>Stack Push:
+START
+PUSH element TO stack
+END</pre>
+      <button onclick="runStackPush()">Run Pseudocode</button>
+      <div id="stackPushOut" class="output"></div>
+    </div>
+
+    <!-- 4. Stack Pop -->
+    <div class="pseudocode-card">
+      <pre>Stack Pop:
+START
+POP element FROM stack
+END</pre>
+      <button onclick="runStackPop()">Run Pseudocode</button>
+      <div id="stackPopOut" class="output"></div>
+    </div>
+
+    <!-- 5. Infix → Postfix -->
+    <div class="pseudocode-card">
+      <pre>Infix → Postfix:
+START
+SCAN expression
+IF operand → OUTPUT
+IF operator → PUSH stack
+END</pre>
+      <button onclick="runInfixPostfix()">Run Pseudocode</button>
+      <div id="infixPostOut" class="output"></div>
+    </div>
+
+    <!-- 6. Postfix Eval -->
+    <div class="pseudocode-card">
+      <pre>Postfix Eval:
+START
+PUSH operands TO stack
+IF operator → POP two → APPLY
+END</pre>
+      <button onclick="runPostfixEval()">Run Pseudocode</button>
+      <div id="postfixEvalOut" class="output"></div>
+    </div>
+
+    <!-- 7. Queue Enqueue -->
+    <div class="pseudocode-card">
+      <pre>Queue Enqueue:
+START
+ADD element TO queue
+END</pre>
+      <button onclick="runQueueEnqueue()">Run Pseudocode</button>
+      <div id="queueEnqueueOut" class="output"></div>
+    </div>
+
+    <!-- 8. Queue Dequeue -->
+    <div class="pseudocode-card">
+      <pre>Queue Dequeue:
+START
+REMOVE element FROM queue
+END</pre>
+      <button onclick="runQueueDequeue()">Run Pseudocode</button>
+      <div id="queueDequeueOut" class="output"></div>
+    </div>
+
+    <!-- 9. Inorder Traversal -->
+    <div class="pseudocode-card">
+      <pre>Inorder Traversal:
+LEFT → ROOT → RIGHT</pre>
+      <button onclick="runInorder()">Run Pseudocode</button>
+      <div id="inorderOut" class="output"></div>
+    </div>
+
+    <!-- 10. Preorder Traversal -->
+    <div class="pseudocode-card">
+      <pre>Preorder Traversal:
+ROOT → LEFT → RIGHT</pre>
+      <button onclick="runPreorder()">Run Pseudocode</button>
+      <div id="preorderOut" class="output"></div>
+    </div>
+  </div>
+
+</section>
+
+<script>
+// 1. Display Array
+function runDisplayArray() {
+  let arr = [5, 3, 8, 1, 9];
+  let steps = ["Executing Display Array Algorithm:"];
+  steps.push("Step 1: Start");
+  steps.push("Step 2: Initialize array = [" + arr.join(", ") + "]");
+  steps.push("Step 3: Loop through array elements");
+  arr.forEach(x => steps.push("  -> Print " + x));
+  steps.push("Step 4: End");
+  document.getElementById("dispArrOut").innerText = steps.join("\n");
+}
+
+// 2. Find Maximum
+function runFindMax() {
+  let arr = [3, 9, 1, 7, 4];
+  let max = arr[0];
+  let steps = ["Executing Find Maximum Algorithm:"];
+  steps.push("Step 1: Start");
+  steps.push("Step 2: Set max = " + max);
+  steps.push("Step 3: Compare each element with max");
+  arr.forEach(x => {
+    steps.push("  -> Compare max(" + max + ") with element(" + x + ")");
+    if(x > max) { max = x; steps.push("     → New max = " + max); }
+  });
+  steps.push("Step 4: Print max = " + max);
+  steps.push("Step 5: End");
+  document.getElementById("findMaxOut").innerText = steps.join("\n");
+}
+
+// 3. Stack Push
+function runStackPush() {
+  let stack = [];
+  let steps = ["Executing Stack Push Algorithm:"];
+  steps.push("Step 1: Start");
+  steps.push("Step 2: Push 10 onto stack");
+  stack.push(10);
+  steps.push("Step 3: Stack now: [" + stack.join(", ") + "]");
+  steps.push("Step 4: Push 20 onto stack");
+  stack.push(20);
+  steps.push("Step 5: Stack now: [" + stack.join(", ") + "]");
+  steps.push("Step 6: End");
+  document.getElementById("stackPushOut").innerText = steps.join("\n");
+}
+
+// 4. Stack Pop
+function runStackPop() {
+  let stack = [10, 20];
+  let steps = ["Executing Stack Pop Algorithm:"];
+  steps.push("Step 1: Start");
+  steps.push("Step 2: Stack before pop: [" + stack.join(", ") + "]");
+  let popped = stack.pop();
+  steps.push("Step 3: Pop element → " + popped);
+  steps.push("Step 4: Stack after pop: [" + stack.join(", ") + "]");
+  steps.push("Step 5: End");
+  document.getElementById("stackPopOut").innerText = steps.join("\n");
+}
+
+// 5. Infix → Postfix
+function runInfixPostfix() {
+  let steps = ["Executing Infix → Postfix Conversion:"];
+  steps.push("Step 1: Start");
+  steps.push("Step 2: Expression: A + B");
+  steps.push("Step 3: Scan A → Operand → Output: A");
+  steps.push("Step 4: Scan + → Operator → Push to stack");
+  steps.push("Step 5: Scan B → Operand → Output: B");
+  steps.push("Step 6: Pop remaining operator from stack → +");
+  steps.push("Step 7: Postfix expression: AB+");
+  steps.push("Step 8: End");
+  document.getElementById("infixPostOut").innerText = steps.join("\n");
+}
+
+// 6. Postfix Eval
+function runPostfixEval() {
+  let steps = ["Executing Postfix Evaluation:"];
+  steps.push("Step 1: Start");
+  steps.push("Step 2: Expression: 2 3 +");
+  steps.push("Step 3: Push 2 onto stack");
+  steps.push("Step 4: Push 3 onto stack");
+  steps.push("Step 5: Encounter + → Pop 3 and 2 → Compute 2+3=5");
+  steps.push("Step 6: Push 5 onto stack");
+  steps.push("Step 7: End → Result = 5");
+  document.getElementById("postfixEvalOut").innerText = steps.join("\n");
+}
+
+// 7. Queue Enqueue
+function runQueueEnqueue() {
+  let queue = [];
+  let steps = ["Executing Queue Enqueue Algorithm:"];
+  steps.push("Step 1: Start");
+  steps.push("Step 2: Enqueue 1 → Queue: [1]");
+  queue.push(1);
+  steps.push("Step 3: Enqueue 2 → Queue: [1, 2]");
+  queue.push(2);
+  steps.push("Step 4: End");
+  document.getElementById("queueEnqueueOut").innerText = steps.join("\n");
+}
+
+// 8. Queue Dequeue
+function runQueueDequeue() {
+  let queue = [1, 2];
+  let steps = ["Executing Queue Dequeue Algorithm:"];
+  steps.push("Step 1: Start");
+  steps.push("Step 2: Queue before dequeue: [" + queue.join(", ") + "]");
+  let removed = queue.shift();
+  steps.push("Step 3: Dequeue → Remove element: " + removed);
+  steps.push("Step 4: Queue after dequeue: [" + queue.join(", ") + "]");
+  steps.push("Step 5: End");
+  document.getElementById("queueDequeueOut").innerText = steps.join("\n");
+}
+
+// 9. Inorder Traversal
+function runInorder() {
+  let steps = ["Executing Inorder Traversal:"];
+  steps.push("Step 1: Start");
+  steps.push("Step 2: Visit left subtree: 4,2,5");
+  steps.push("Step 3: Visit root: 1");
+  steps.push("Step 4: Visit right subtree: 3");
+  steps.push("Step 5: Inorder sequence: 4,2,5,1,3");
+  steps.push("Step 6: End");
+  document.getElementById("inorderOut").innerText = steps.join("\n");
+}
+
+// 10. Preorder Traversal
+function runPreorder() {
+  let steps = ["Executing Preorder Traversal:"];
+  steps.push("Step 1: Start");
+  steps.push("Step 2: Visit root: 1");
+  steps.push("Step 3: Visit left subtree: 2,4,5");
+  steps.push("Step 4: Visit right subtree: 3");
+  steps.push("Step 5: Preorder sequence: 1,2,4,5,3");
+  steps.push("Step 6: End");
+  document.getElementById("preorderOut").innerText = steps.join("\n");
+}
+</script>
+
+<footer>
+  &copy; 2025 Algorithms & Data Structures. All Rights Reserved.
+</footer>
+
+</body>
+</html>

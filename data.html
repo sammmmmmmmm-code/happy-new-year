@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Data Structures - Algorithms & Data Structures</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f7f8fa; margin: 0; }
+header { text-align: center; background: #2c3e50; color: white; padding: 15px; }
+nav { text-align: center; padding: 10px; background: #ecf0f1; }
+.nav-btn { display: inline-block; margin: 5px; padding: 10px 20px; background-color: #2980b9; color: white; text-decoration: none; border-radius: 5px; transition: 0.3s; }
+.nav-btn:hover { background-color: #1c5980; }
+section { margin: 20px; background: white; padding: 20px; border-radius: 6px; box-shadow: 0 0 10px rgba(0,0,0,0.05); }
+h2 { text-align: center; color: #2c3e50; margin-bottom: 20px; font-size: 40px; }
+h3 { margin-top: 20px; color: #2980b9; }
+button { padding: 8px 12px; margin: 5px 0; background: #2980b9; color: white; border: none; border-radius: 4px; cursor: pointer; }
+button:hover { background: #1c5980; }
+pre { background: #f0f0f0; padding: 10px; border-left: 4px solid #2c3e50; overflow-x: auto; }
+.output { margin-top: 8px; background: #dff0d8; padding: 10px; border-radius: 4px; white-space: pre-wrap; color: black; }
+footer { text-align: center; padding: 20px; background-color: #2c3e50; color: white; font-size: 14px; border-top: 2px solid #2980b9; margin-top: 30px; box-shadow: 0 -2px 5px rgba(0,0,0,0.1); }
+footer a { color: #3498db; text-decoration: none; margin: 0 5px; }
+footer a:hover { text-decoration: underline; }
+
+/* Traversal Containers */
+.traversal-container {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #2980b9;
+    border-radius: 6px;
+    background: #f9f9f9;
+}
+.traversal-container h4 {
+    margin-top: 0;
+    color: #1c5980;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Algorithms & Data Structures</h1>
+</header>
+
+<nav>
+    <a href="real.html" class="nav-btn">Algorithms</a>
+    <a href="pseu.html" class="nav-btn">Pseudocode</a>
+    <a href="data.html" class="nav-btn">Data Structures</a>
+</nav>
+
+<section id="data-structures">
+<h2>Data Structures</h2>
+
+<!-- Array -->
+<h3>Array (array.py)</h3>
+<pre>
+numbers = [10, 20, 30]
+for n in numbers:
+    print(n)
+</pre>
+<button onclick="arrayDemo()">Run Array Demo</button>
+<div id="arrayDemoOut" class="output"></div>
+
+<!-- Stack -->
+<h3>Stack LIFO (stack_basic.py)</h3>
+<pre>
+stack = []
+stack.append(10)
+stack.append(20)
+stack.pop()
+</pre>
+<button onclick="stackDemo()">Run Stack Demo</button>
+<div id="stackDemoOut" class="output"></div>
+
+<!-- Queue -->
+<h3>Queue FIFO (queue.py)</h3>
+<pre>
+from collections import deque
+queue = deque()
+queue.append(1)
+queue.append(2)
+queue.popleft()
+</pre>
+<button onclick="queueDemo()">Run Queue Demo</button>
+<div id="queueDemoOut" class="output"></div>
+
+<!-- Binary Tree Nodes -->
+<h3>Binary Tree Node Creation (tree_node.py)</h3>
+<pre>
+ class Node:
+    def __init__(self, data):
+        self.left = None
+        self.right = None
+        self.data = data
+
+       1
+      / \
+     2   3
+    / \
+   4   5
+
+print("Creating binary tree...")
+root = Node(1)
+root.left = Node(2)
+root.right = Node(3)
+root.left.left = Node(4)
+root.left.right = Node(5)
+
+print("Binary Tree created successfully!")
+print("Root data:", root.data)
+print("Left child data:", root.left.data)
+print("Right child data:", root.right.data)
+print("Left-left grandchild data:", root.left.left.data)
+print("Left-right grandchild data:", root.left.right.data)
+</pre>
+<button onclick="treeNodeDemo()">Run Tree Node Demo</button>
+<div id="treeNodeOut" class="output"></div>
+
+<!-- Binary Tree Traversals -->
+<h3>Binary Tree Traversals</h3>
+
+<div class="traversal-container">
+    <h4>Inorder Traversal (Left → Root → Right)</h4>
+    <pre>
+class Node:
+    def __init__(self, data):
+        self.left = None
+        self.right = None
+        self.data = data
+
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.data, end=" ")
+        inorder(root.right)
+
+       1
+      / \
+     2   3
+    / \
+   4   5
+
+print("Creating binary tree...")
+root = Node(1)
+root.left = Node(2)
+root.right = Node(3)
+root.left.left = Node(4)
+root.left.right = Node(5)
+
+print("Inorder Traversal:")
+inorder(root)
+
+print("\n\nTraversal order: Left → Root → Right")
+    </pre>
+    <button onclick="inorderDemo()">Run Inorder Traversal</button>
+    <div id="inorderOut" class="output"></div>
+</div>
+
+<div class="traversal-container">
+    <h4>Preorder Traversal (Root → Left → Right)</h4>
+    <pre>
+class Node:
+    def __init__(self, data):
+        self.left = None
+        self.right = None
+        self.data = data
+
+def preorder(root):
+    if root:
+        print(root.data, end=" ")
+        preorder(root.left)
+        preorder(root.right)
+
+       1
+      / \
+     2   3
+    / \
+   4   5
+
+print("Creating binary tree...")
+root = Node(1)
+root.left = Node(2)
+root.right = Node(3)
+root.left.left = Node(4)
+root.left.right = Node(5)
+
+print("Preorder Traversal:")
+preorder(root)
+
+print("\n\nTraversal order: Root → Left → Right")
+    </pre>
+    <button onclick="preorderDemo()">Run Preorder Traversal</button>
+    <div id="preorderOut" class="output"></div>
+</div>
+
+<div class="traversal-container">
+    <h4>Postorder Traversal (Left → Right → Root)</h4>
+    <pre>
+class Node:
+    def __init__(self, data):
+        self.left = None
+        self.right = None
+        self.data = data
+
+def postorder(root):
+    if root:
+        postorder(root.left)
+        postorder(root.right)
+        print(root.data, end=" ")
+
+       1
+      / \
+     2   3
+    / \
+   4   5
+
+print("Creating binary tree...")
+root = Node(1)
+root.left = Node(2)
+root.right = Node(3)
+root.left.left = Node(4)
+root.left.right = Node(5)
+
+print("Postorder Traversal:")
+postorder(root)
+
+print("\n\nTraversal order: Left → Right → Root")
+    </pre>
+    <button onclick="postorderDemo()">Run Postorder Traversal</button>
+    <div id="postorderOut" class="output"></div>
+</div>
+
+</section>
+
+<script>
+// Array Demo
+function arrayDemo() {
+    let arr = [10, 20, 30];
+    let output = "Array elements:\n";
+    arr.forEach((n,i)=> output += `Index ${i}: ${n}\n`);
+    output += "\nAccess by index:\nFirst element: "+arr[0]+"\nLast element: "+arr[arr.length-1];
+    document.getElementById("arrayDemoOut").innerText = output;
+}
+
+// Stack Demo
+function stackDemo() {
+    let stack = [];
+    let steps = "Stack operations:\n";
+    steps += "Push 10\n"; stack.push(10);
+    steps += "Push 20\n"; stack.push(20);
+    steps += "Pop → "+stack.pop()+"\n";
+    steps += "Current Stack: ["+stack.join(", ")+"]";
+    document.getElementById("stackDemoOut").innerText = steps;
+}
+
+// Queue Demo
+function queueDemo() {
+    let queue = [];
+    let steps = "Queue operations:\n";
+    steps += "Enqueue 1\n"; queue.push(1);
+    steps += "Enqueue 2\n"; queue.push(2);
+    steps += "Dequeue → "+queue.shift()+"\n";
+    steps += "Current Queue: ["+queue.join(", ")+"]";
+    document.getElementById("queueDemoOut").innerText = steps;
+}
+
+// Binary Tree Node class
+class Node {
+    constructor(data) {
+        this.data = data;
+        this.left = null;
+        this.right = null;
+    }
+}
+
+// Create binary tree
+const root = new Node(1);
+root.left = new Node(2);
+root.right = new Node(3);
+root.left.left = new Node(4);
+root.left.right = new Node(5);
+
+// Tree Node Demo
+function treeNodeDemo() {
+    let output = "Creating binary tree...\nBinary Tree created successfully!\n";
+    output += "Root data: " + root.data + "\n";
+    output += "Left child data: " + root.left.data + "\n";
+    output += "Right child data: " + root.right.data + "\n";
+    output += "Left-left grandchild data: " + root.left.left.data + "\n";
+    output += "Left-right grandchild data: " + root.left.right.data;
+    document.getElementById("treeNodeOut").innerText = output;
+}
+
+// Inorder Traversal
+function inorderDemo(node = root, result = []) {
+    if (!node) return result;
+    inorderDemo(node.left, result);
+    result.push(node.data);
+    inorderDemo(node.right, result);
+
+    // Display formatted output
+    let output = "Creating binary tree...\n";
+    output += "Inorder Traversal:\n";
+    output += result.join(" ") + "\n";
+    output += "Traversal order: Left → Root → Right";
+    document.getElementById("inorderOut").innerText = output;
+    return result;
+}
+
+// Preorder Traversal
+function preorderDemo(node = root, result = []) {
+    if (!node) return result;
+    result.push(node.data);
+    preorderDemo(node.left, result);
+    preorderDemo(node.right, result);
+
+    // Display formatted output
+    let output = "Creating binary tree...\n";
+    output += "Preorder Traversal:\n";
+    output += result.join(" ") + "\n";
+    output += "Traversal order: Root → Left → Right";
+    document.getElementById("preorderOut").innerText = output;
+    return result;
+}
+
+// Postorder Traversal
+function postorderDemo(node = root, result = []) {
+    if (!node) return result;
+    postorderDemo(node.left, result);
+    postorderDemo(node.right, result);
+    result.push(node.data);
+
+    // Display formatted output
+    let output = "Creating binary tree...\n";
+    output += "Postorder Traversal:\n";
+    output += result.join(" ") + "\n";
+    output += "Traversal order: Left → Right → Root";
+    document.getElementById("postorderOut").innerText = output;
+    return result;
+}
+
+</script>
+
+<footer>
+  &copy; 2025 Algorithms & Data Structures. All Rights Reserved.
+</footer>
+
+</body>
+</html>
